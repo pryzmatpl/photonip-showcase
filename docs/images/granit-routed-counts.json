@@ -1,0 +1,22 @@
+{
+  "design": "PhotonIP Granit LMX",
+  "dieUm": {
+    "height": 4190.0,
+    "width": 4554.0
+  },
+  "drawableInstances": 396259,
+  "macros": 54,
+  "nets": 57923,
+  "placedInstances": 396259,
+  "routedSegments": 537399,
+  "segmentsByLayer": {
+    "Metal1": 43265,
+    "Metal2": 340183,
+    "Metal3": 133716,
+    "Metal4": 16887,
+    "Metal5": 3132,
+    "TopMetal1": 198,
+    "TopMetal2": 18
+  },
+  "vias": 498239
+}

@@ -1,0 +1,6 @@
+# Nothing large is generated here: the dies ship as compressed assets with
+# their identity records, and the pictures are committed so a reader sees
+# them without running anything.
+*.pyc
+__pycache__/
+.DS_Store

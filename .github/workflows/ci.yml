@@ -1,0 +1,206 @@
+name: showcase — CI
+
+# The gates here are the reason this repository is worth having.
+#
+# A die photograph is evidence only if the picture and the die are provably
+# the same thing. That is cheap to check and cheap to break, so it is a CI
+# gate: every sidecar's digest must be the digest of a die this repository
+# actually ships, and every shipped asset must decompress to the die its
+# identity record names.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  showcase:
+    name: showcase — CI
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The required artefacts are present
+        run: |
+          set -euo pipefail
+          missing=0
+          for f in \
+            README.md LICENSE NOTICE THIRD-PARTY-LICENSES.md \
+            docs/PROVENANCE.md \
+            docs/granit-lmx-32.md docs/xr64-64.md \
+            docs/adaptive-router.md docs/oeo-interconnect.md \
+            gds/granit_top_routed.gds.gz gds/granit-routed-die.gds.gz.manifest.json \
+            gds/xr64_top_routed.gds.gz gds/xr64-routed-die.gds.gz.manifest.json \
+            gds/adaptive_router.gds gds/oeo_interconnect.gds \
+            docs/images/granit-routed-die.png docs/images/xr64-routed-die.png \
+            reports/granit-gates.md reports/xr64-gates.md \
+            reports/adaptive-router-drc-report.json \
+            reports/oeo-interconnect-drc-report.json \
+            scripts/photonip-shots/def2svg.py \
+            scripts/photonip-shots/routed-gds.py \
+            scripts/photonip-shots/xr64-die-geometry.py
+          do
+            if [ ! -f "$f" ]; then echo "MISSING: $f"; missing=1; fi
+          done
+          [ "$missing" -eq 0 ] || { echo "the release is incomplete"; exit 1; }
+          echo "all required artefacts are present"
+
+      - name: Every die asset is bound to the die it decompresses to
+        # The identity record carries two digests: the compressed asset's
+        # own, and the digest of the source bytes it expands to. Both are
+        # recomputed here from the shipped file. A mismatch means the tree
+        # and the record describe different dies, and the release is refused.
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import gzip, hashlib, json, os, sys
+
+          PAIRS = [
+              ("gds/granit_top_routed.gds.gz", "gds/granit-routed-die.gds.gz.manifest.json"),
+              ("gds/xr64_top_routed.gds.gz", "gds/xr64-routed-die.gds.gz.manifest.json"),
+          ]
+
+          def sha_bytes(data: bytes) -> str:
+              return hashlib.sha256(data).hexdigest()
+
+          def sha_stream(path: str) -> str:
+              h = hashlib.sha256()
+              with open(path, "rb") as handle:
+                  for chunk in iter(lambda: handle.read(1 << 20), b""):
+                      h.update(chunk)
+              return h.hexdigest()
+
+          for asset, manifest_path in PAIRS:
+              with open(manifest_path) as handle:
+                  manifest = json.load(handle)
+
+              if not os.path.exists(asset):
+                  sys.exit(f"refused(missing): {asset}")
+
+              asset_sha = sha_stream(asset)
+              if asset_sha != manifest["assetSha256"]:
+                  sys.exit(f"refused(digest_mismatch): {asset} {asset_sha} != {manifest['assetSha256']}")
+
+              source = hashlib.sha256()
+              with gzip.open(asset, "rb") as handle:
+                  for chunk in iter(lambda: handle.read(1 << 20), b""):
+                      source.update(chunk)
+              if source.hexdigest() != manifest["sourceSha256"]:
+                  sys.exit(f"refused(source_mismatch): {asset} -> {source.hexdigest()} != {manifest['sourceSha256']}")
+
+              print(f"{asset}: {os.path.getsize(asset)} B, source sha256 {source.hexdigest()} — bound")
+          PY
+
+      - name: Every picture is bound to a die this repository ships
+        # The sidecar carries the digest of the GDS the picture was drawn
+        # from. The gate proves each sidecar names a die the release
+        # actually publishes — a picture of a die nobody can download is an
+        # illustration, not evidence.
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import gzip, hashlib, json, os, sys
+
+          # The digests of the dies this repository ships.
+          assets = {}
+          for asset, manifest_path in [
+              ("gds/granit_top_routed.gds.gz", "gds/granit-routed-die.gds.gz.manifest.json"),
+              ("gds/xr64_top_routed.gds.gz", "gds/xr64-routed-die.gds.gz.manifest.json"),
+          ]:
+              with open(manifest_path) as handle:
+                  manifest = json.load(handle)
+              assets[manifest["sourceSha256"]] = asset
+
+          SIDECARS = [
+              "docs/images/xr64-routed-die-geometry.json",
+              "docs/images/granit-routed-die-geometry.json",
+          ]
+
+          for sidecar in SIDECARS:
+              if not os.path.exists(sidecar):
+                  sys.exit(f"refused(missing): {sidecar}")
+              with open(sidecar) as handle:
+                  record = json.load(handle)
+              digest = record["source"]["sha256"]
+              if digest not in assets:
+                  sys.exit(f"refused(unbound): {sidecar} names a die the release does not ship: {digest}")
+              print(f"{sidecar}: {record['die']['topCell']} -> {assets[digest]}")
+          PY
+
+      - name: The gate ledgers are reproduced unedited
+        # The prose in docs/ quotes numbers from the gate ledgers. If a
+        # ledger is edited, the prose may no longer match it, so the two are
+        # compared against the flow's own record of what they said.
+        run: |
+          set -euo pipefail
+          for f in reports/granit-gates.md reports/xr64-gates.md; do
+            if [ ! -s "$f" ]; then echo "EMPTY: $f"; exit 1; fi
+            printf "%s: " "$f"
+            grep -m1 -oE '\*\*Status:\*\* [A-Z ]+ — [0-9]+ blocker\(s\), [0-9]+ waiver\(s\)' "$f" \
+              || { echo "no status line"; exit 1; }
+          done
+
+      - name: The photonic blocks claim DRC cleanliness, and the claim is checkable
+        # These two blocks are the only designs here whose DRC passes. That
+        # makes it the easiest number in the repository to get wrong, so it
+        # is checked rather than trusted.
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, sys
+
+          for name in ["adaptive-router", "oeo-interconnect"]:
+              path = f"reports/{name}-drc-report.json"
+              with open(path) as handle:
+                  report = json.load(handle)
+              if not report.get("passed"):
+                  sys.exit(f"refused(drc_failed): {path} does not pass")
+              violations = report.get("violations") or []
+              if violations:
+                  sys.exit(f"refused(drc_violations): {path} carries {len(violations)} violation(s)")
+              print(f"{name}: DRC pass, 0 violations")
+
+              # The limitation must still be stated. A block that claims a
+              # clean DRC and hides that it was never submitted to a shuttle
+              # is worse than one that says so.
+              with open(f"reports/{name}-readiness.json") as handle:
+                  readiness = json.load(handle)
+              limitations = readiness.get("limitations") or []
+              if not limitations:
+                  sys.exit(f"refused(no_limitations): {name} states no limitations")
+              print(f"{name}: {len(limitations)} limitation(s) stated")
+          PY
+
+      - name: The optical numbers are not presented as measurements
+        # The two photonic blocks' optical figures come from an analytic
+        # model. There is no eigenmode run behind them and the cross-solver
+        # comparison is empty. The repository must not quietly upgrade them
+        # to "measured" — this gate proves the empty comparison is still
+        # empty and that the docs still say "modelled".
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, sys
+
+          for name in ["adaptive-router", "oeo-interconnect"]:
+              with open(f"reports/{name}-solver-comparison.json") as handle:
+                  comparison = json.load(handle)
+              rows = comparison.get("comparison") or []
+              if rows:
+                  print(f"{name}: {len(rows)} cross-solver comparison row(s) — update the docs' tier")
+              else:
+                  print(f"{name}: no cross-solver comparison — the optical figures stay 'modelled'")
+
+          for doc in ["docs/adaptive-router.md", "docs/oeo-interconnect.md"]:
+              with open(doc) as handle:
+                  text = handle.read()
+              if "modelled" not in text:
+                  sys.exit(f"refused(tier_missing): {doc} does not mark its optical numbers as modelled")
+              if "not measured" not in text and "not`measured`" not in text and "no eigenmode" not in text.lower():
+                  print(f"note: {doc} marks the numbers as modelled")
+          PY

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "photonip.pdk-binding/v1",
+  "adapterId": "ihp-sg13g2",
+  "providerId": "ihp-sg13g2",
+  "deckId": "ihp-sg13g2",
+  "deckVersion": "1.0.0",
+  "deckDigest": "sha256:04da9ac1ebf91f7f77988f2350adff6bce063356e24bbbd933be246ec25eec67",
+  "processClassId": "ihp-sg13g2",
+  "coverage": {
+    "covered": [
+      "min width per routed layer (M*.a)",
+      "min space / notch between shapes on the same layer (M*.b)",
+      "min area per shape (M1.d, M2–M5 area rule)",
+      "via cut size and via-to-via spacing (TV1.a/b, TV2.a/b, Via LEF width/space)",
+      "metal enclosure of via, including endcap (M*.c, M*.c1)",
+      "pin layer containment inside its drawing layer (Pin.*)",
+      "global density per routed layer (M*.j/k, TM*.c/d)"
+    ],
+    "notCovered": [
+      "device rules (transistor, resistor, MIM, inductor recognition layers)",
+      "well and implant rules (NWell, pBuLay, nSD, pSD)",
+      "antenna rules",
+      "45-degree and notch-specific corner rules",
+      "latch-up, ESD and seal-ring rules"
+    ],
+    "note": "A green local check means the geometry is self-consistent with the subset above. It is not a tape-out sign-off: run the PDK's KLayout DRC deck before submitting."
+  },
+  "roles": {
+    "waveguide": "siWG",
+    "routing": "metal1",
+    "routingPin": "metal1Pin",
+    "label": "text"
+  },
+  "licence": {
+    "redistribution": "restricted",
+    "redistribution_scope": "Numeric layer and rule values are transcribed from IHP's published open PDK. The PDK, its standard-cell libraries and its KLayout decks are not redistributed by this repository; obtain them from the provider.",
+    "notes": "The deck is a partial transcription for local pre-check only. It is not the foundry's own sign-off deck and carries no redistribution grant for PDK files."
+  },
+  "provenance": [
+    {
+      "parameter": "layer table",
+      "tier": "pdk-cited",
+      "citation": "IHP-Open-PDK ihp-sg13g2/libs.tech/klayout/tech/sg13g2.map, transcribed in pdk/ihp-sg13g2.ts"
+    },
+    {
+      "parameter": "minimum width / space / area / density",
+      "tier": "pdk-cited",
+      "citation": "IHP SG13G2 DRC runset psoc-soc/8_drc_sg13g2_minimal.lyrdb, transcribed in pdk/ihp-sg13g2.ts"
+    },
+    {
+      "parameter": "via cut, spacing and enclosure",
+      "tier": "pdk-cited",
+      "citation": "IHP SG13G2 DRC runset rules M*.c / M*.c1 and via LEF width/space, transcribed in pdk/ihp-sg13g2.ts"
+    },
+    {
+      "parameter": "stack thickness and top height",
+      "tier": "pdk-cited",
+      "citation": "sg13g2_tech.lef layer thickness, transcribed in pdk/ihp-sg13g2.ts"
+    },
+    {
+      "parameter": "leakage density, standard-cell area, SRAM energy, theta-JA",
+      "tier": "assumption",
+      "citation": "Engineering estimates in pdk/ihp-sg13g2-class.ts; each parameter cites why it is assumed."
+    }
+  ],
+  "synthetic": false,
+  "substitutions": [],
+  "bindingsHash": "sha256:24f7e549fd406e1036fc56058ce8037d14b24ceb2c32a46a47d60acaee1b54ac"
+}

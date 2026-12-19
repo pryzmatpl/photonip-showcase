@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Optical-to-electrical interconnect — PhotonIP</title>
+<style>
+  :root {
+    --paper: #faf9f7; --ink: #14120f; --muted: #6b6560;
+    --line: rgba(20,18,15,0.12); --accent: #a8451c; --ok: #2f5d3a;
+    --warn: #8a6d1f; --bad: #8c2f1f; --panel: #fffcf8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); }
+  body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 14px; line-height: 1.5; }
+  header { border-bottom: 2px solid var(--ink); padding: 1.3rem 1.6rem 1rem; }
+  .brandrow { display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
+  .brand { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: "Instrument Serif", Georgia, serif; font-size: 1.85rem; font-weight: 400; margin: 0.2rem 0 0; letter-spacing: -0.02em; }
+  .meta { color: var(--muted); font-family: ui-monospace, monospace; font-size: 12px; margin-top: 0.35rem; }
+  .kind { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 2px 7px; }
+  main { padding: 1.2rem 1.6rem 3rem; max-width: 1180px; }
+  .params { border: 1px solid var(--line); border-radius: 4px; background: var(--panel); margin-bottom: 1.4rem; overflow: hidden; }
+  .params > h2 { margin: 0; padding: 0.55rem 0.8rem; background: rgba(20,18,15,0.04); border-bottom: 1px solid var(--line);
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .params .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); }
+  .params .cell { min-width: 0; padding: 0.6rem 0.8rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .params .cell b { display: block; font-size: 1.02rem; font-weight: 600; font-family: ui-monospace, monospace; letter-spacing: -0.02em; overflow-wrap: anywhere; word-break: break-word; }
+  .params .cell span { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; }
+  .params .cell.wide { grid-column: 1 / -1; }
+  .params .cell.wide b { font-size: 0.82rem; font-family: inherit; font-weight: 500; }
+  h2.sec { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.5rem; }
+  /* The geometry section. A photonic block, a mask or a routed die all have
+     geometry, and a page that showed only a datasheet made the design look
+     like it had none. The two views are labelled for what they are: a
+     picture of the layout database, and a projection of the design's own
+     scene — never a photograph, never a measurement. */
+  .geom { border: 1px solid var(--line); border-radius: 4px; background: var(--panel); margin-bottom: 1.4rem; overflow: hidden; }
+  .geom > h2 { margin: 0; padding: 0.55rem 0.8rem; background: rgba(20,18,15,0.04); border-bottom: 1px solid var(--line);
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .geom .body { padding: 0.8rem; }
+  .geom img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #f1ede6; }
+  .geom .wait { padding: 2.2rem 1rem; text-align: center; color: var(--muted); font-size: 12px;
+    background: repeating-linear-gradient(45deg, rgba(20,18,15,0.035), rgba(20,18,15,0.035) 8px, transparent 8px, transparent 16px); }
+  .geom figure { margin: 0; }
+  .geom figcaption { color: var(--muted); font-size: 11.5px; margin-top: 0.5rem; }
+  #view3d { width: 100%; height: 62vh; min-height: 320px; background: #ece8e2; border: 1px solid var(--line); display: block; }
+  /* The live-field control. A run with a sampled |E|² line can animate it; a
+     run without one shows the button disabled with the reason, so a still
+     picture never silently stands in for a measurement that does not exist. */
+  .livebar { display: flex; align-items: center; gap: 0.7rem; margin: 0.6rem 0 0.2rem; flex-wrap: wrap; }
+  #live-play { appearance: none; border: 1px solid var(--ink); background: var(--panel); color: var(--ink);
+    font: inherit; font-size: 12px; padding: 5px 11px; cursor: pointer; border-radius: 3px; }
+  #live-play[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  #live-play:disabled { border-color: var(--line); color: var(--muted); background: transparent; cursor: not-allowed; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 0.9rem; flex-wrap: wrap; }
+  .tabs button { appearance: none; border: none; background: none; font: inherit; font-size: 13px; color: var(--muted);
+    padding: 8px 12px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+  #datasheet { border: 1px solid var(--line); border-radius: 4px; background: var(--panel); overflow: hidden; }
+  #datasheet section { padding: 1rem 1.2rem; border-bottom: 1px solid var(--line); }
+  #datasheet section:last-child { border-bottom: none; }
+  #datasheet h2 { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: 0.35rem; margin: 0 0 0.6rem; }
+  #datasheet h3 { font-size: 12px; text-transform: none; letter-spacing: 0.02em; color: var(--muted); margin: 0.9rem 0 0.35rem; }
+  #datasheet table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 0.5rem; }
+  #datasheet th, #datasheet td { text-align: left; padding: 0.32rem 0.4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  #datasheet th { color: var(--muted); font-weight: 500; font-family: ui-monospace, monospace; font-size: 11px; }
+  #datasheet .callout { border: 1px solid var(--line); border-left: 3px solid var(--accent); background: rgba(168,69,28,0.04); padding: 0.6rem 0.75rem; margin: 0.6rem 0; }
+  #datasheet .callout h3 { margin-top: 0; }
+  #datasheet .ok { color: var(--ok); font-weight: 600; }
+  #datasheet .bad { color: var(--bad); font-weight: 600; }
+  #datasheet .warn { color: var(--warn); font-weight: 600; }
+  #datasheet .muted-note { color: var(--muted); font-size: 12px; }
+  #datasheet code { background: rgba(20,18,15,0.05); padding: 0 3px; border-radius: 2px; font-family: ui-monospace, monospace; font-size: 11px; }
+  #datasheet p { margin: 0.4rem 0; }
+  #datasheet ul { margin: 0.3rem 0; padding-left: 1.1rem; }
+  .hint { color: var(--muted); font-size: 12px; }
+  .missing { padding: 1rem 1.2rem; color: var(--muted); }
+  footer { border-top: 1px solid var(--line); padding: 0.7rem 1.6rem; color: var(--muted); font-size: 12px; }
+  a { color: var(--accent); }
+  @media (max-width: 720px) {
+    main { padding: 1rem; }
+    header { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brandrow">
+    <span class="brand">PhotonIP</span>
+    <span class="kind">photonic-block</span>
+  </div>
+  <h1>Optical-to-electrical interconnect</h1>
+  <div class="meta">photonip.oeo.interconnect</div>
+  <p style="margin:0.45rem 0 0;font-size:12px"><a id="ws-live-link" href="/">Open the live project workspace ↗</a></p>
+  <p style="margin:0.5rem 0 0;color:var(--muted);max-width:70ch">An O/E/E/O link section: photodetector and 50 Ω electrical output on the receive side, Mach–Zehnder modulator and optical output on the transmit side, with a deterministic link-budget model.</p>
+</header>
+<main>
+  <div class="params">
+    <h2>Parameters</h2>
+    <div class="grid">
+        <div class="cell"><b>photonip.oeo.interconnect</b><span>Block id</span></div>
+        <div class="cell"><b>mixed</b><span>Family</span></div>
+        <div class="cell"><b>1.0.0</b><span>Version</span></div>
+        <div class="cell"><b>fdtd-0.3.5 (cuda)</b><span>Solver</span></div>
+        <div class="cell"><b>25 nm</b><span>Grid</span></div>
+        <div class="cell"><b>41 pts · lengthUm -&gt; insertion_loss_db</b><span>Sweep</span></div>
+        <div class="cell"><b>±35.0%</b><span>Model error band</span></div>
+        <div class="cell"><b>6 / 6</b><span>Verification vectors</span></div>
+        <div class="cell wide"><b>wavelengthNm: 1260 … 1625 nm · widthUm: 0.3 … 0.6 µm · lengthUm: 50 … 2000 µm · responsivityAW: 0.3 … 1.2 A/W · modulatorVpiV: 0.5 … 8 V · biasV: 0 … 8 V · bandwidthGHz: 1 … 100 GHz · loadOhm: 25 … 100 Ω · lossDbPerCm: 0.5 … 20 dB/cm</b><span>Parameter bounds</span></div>
+      <div class="cell wide"><b>Silicon-proven timing, power or yield · A foundry DRC/LVS signoff · Any vendor, product or mask compatibility · A measured insertion loss or extinction ratio: the numbers come from the declared model, not from a fabricated die</b><span>Not claimed</span></div>
+    </div>
+  </div>
+  <h2 class="sec">Geometry</h2>
+  <div class="geom">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-geom="layout" aria-selected="true">Layout</button>
+      <button type="button" role="tab" data-geom="stack" id="geom-stack-tab" aria-selected="false">3-D device</button>
+    </div>
+    <div class="body">
+      <div id="geom-layout">
+        <figure>
+          <div class="wait" id="layout-wait">drawing the layout…</div>
+          <img id="layout-img" alt="Layout geometry of Optical-to-electrical interconnect"
+               src="__gds-preview.svg"
+               onload="this.previousElementSibling.style.display='none';this.style.visibility='visible'"
+               onerror="this.previousElementSibling.textContent='this design carries no drawable layout';this.style.display='none'"
+               style="visibility:hidden" />
+          <figcaption>The layout-database geometry, drawn as it is. A picture of geometry is not a DRC result and not a foundry sign-off.</figcaption>
+        </figure>
+      </div>
+      <div id="geom-stack" hidden>
+        <iframe data-layered-3d="1" id="view3d-frame" src="layout3d.html" title="3-D device — triangulated layout and simulation layers" style="width:100%;height:68vh;min-height:420px;border:1px solid var(--line);background:#ece8e2;display:block"></iframe>
+        <p class="hint" id="live-note">Each simulated dataset this run carries is its own layer on the triangulated layout.</p>
+        <p class="hint">Each simulated dataset is its own layer. Drag to orbit · wheel to zoom · the geometry is this design's own triangles, not a box raster of them.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function () {
+    "use strict";
+    var tabs = document.querySelectorAll("[data-geom]");
+    var layout = document.getElementById("geom-layout");
+    var stack = document.getElementById("geom-stack");
+    function show(which) {
+      layout.hidden = which !== "layout";
+      stack.hidden = which !== "stack";
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].setAttribute("aria-selected", tabs[i].getAttribute("data-geom") === which ? "true" : "false");
+      }
+      if (location.hash !== "#" + which) history.replaceState(null, "", "#" + which);
+    }
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].onclick = (function (btn) { return function () { show(btn.getAttribute("data-geom")); }; })(tabs[i]);
+    }
+    if (location.hash === "#stack" || location.hash === "#3d" || location.hash === "#geom-stack") show("stack");
+    var liveLink = document.getElementById("ws-live-link");
+    var projectMatch = /\/project\/([^/]+)/.exec(location.pathname);
+    if (liveLink && projectMatch) {
+      liveLink.href =
+        "/?v=overview#/project/" + encodeURIComponent(decodeURIComponent(projectMatch[1]));
+    }
+    window.__geomShow = show;
+  })();
+  </script>
+    <h2 class="sec">Datasheet</h2>
+  <div id="datasheet"><p class="missing">loading datasheet…</p></div>
+  <p class="hint" style="margin-top:0.8rem"><a href="datasheet.html">Open the datasheet as a standalone page ↗</a></p>
+</main>
+<footer>
+  PhotonIP · every figure on this page is read out of this design's own run artefacts · a figure the design never measured is printed as —, not estimated
+</footer>
+<script>
+(function () {
+  "use strict";
+  var host = document.getElementById("datasheet");
+  fetch("./datasheet.html").then(function (r) {
+    if (!r.ok) { throw new Error("no datasheet"); }
+    return r.text();
+  }).then(function (html) {
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    var body = doc.body;
+    if (!body) { throw new Error("unparsable datasheet"); }
+    // The CSS TEXT travels with the document. The parsed rules are not
+    // used: a style element in a document that was parsed but never
+    // attached has no sheet, so reading cssRules would silently drop
+    // every rule and leave the datasheet unstyled.
+    var styleText = (html.match(/<style[^>]*>([\s\S]*?)<\/style>/gi) || []).map(function (m) {
+      return m.replace(/<style[^>]*>/i, "").replace(/<\/style>/i, "");
+    }).join("\n");
+    var style = document.createElement("style");
+    style.textContent = styleText;
+    // Adopt only the datasheet's main content: its own masthead, nav and
+    // footer would duplicate the project page around it.
+    var content = doc.querySelector("main") || body;
+    host.innerHTML = "";
+    host.appendChild(style);
+    while (content.firstChild) { host.appendChild(content.firstChild); }
+  }).catch(function () {
+    host.innerHTML = '<p class="missing">This design carries no datasheet.</p>';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+{
+  "schemaVersion": "photonip.hardening-report/v2",
+  "designId": "photonip.granit.lmx",
+  "flatTopModule": "photonip_granit_lmx_flat",
+  "state": "assembled",
+  "stateDerivedFrom": [
+    "assemble",
+    "detail",
+    "finish",
+    "measure",
+    "padframe",
+    "route",
+    "synth"
+  ],
+  "executed": true,
+  "toolchain": {
+    "yosys": "0.46+e97731b9dda91fa5fa53ed87df7c34163ba59a41",
+    "openroad": "87af90f72f3f9be1fdfa1d886f0dd8d8b8f34694",
+    "klayout": "0.29.10",
+    "runs": {
+      "yosys": "container",
+      "openroad": "container",
+      "klayout": "container"
+    },
+    "container": "ghcr.io/tinytapeout/openlane2:ihp-v3.0.0.dev23",
+    "containerDigest": "sha256:0f09f8ac9da2c6a31595c8eb07de27844a2efd8a172ee28fe9b52ae2b86c9035",
+    "pdk": "ihp-sg13g2",
+    "pdkRef": "ihp-sg13g2",
+    "flow": {
+      "refRoot": "ihp-sg13g2",
+      "stdcellDir": "sg13g2_stdcell",
+      "sramDir": "sg13g2_sram",
+      "ioDir": "sg13g2_io",
+      "techLef": "sg13g2_tech.lef",
+      "stdcellLef": "sg13g2_stdcell.lef",
+      "sramLef": "RM_IHPSG13_1P_8192x32_c4.lef",
+      "ioLef": "sg13g2_io.lef",
+      "stdcellGds": "sg13g2_stdcell.gds",
+      "sramGds": "RM_IHPSG13_1P_8192x32_c4.gds",
+      "sramMacro": "RM_IHPSG13_1P_8192x32_c4",
+      "stdcellLib": "sg13g2_stdcell_typ_1p20V_25C.lib",
+      "sramLib": "RM_IHPSG13_1P_8192x32_c4_typ_1p20V_25C.lib",
+      "pdkCommit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+      "cells": {
+        "tieHi": "sg13g2_tiehi",
+        "tieHiPort": "L_HI",
+        "tieLo": "sg13g2_tielo",
+        "tieLoPort": "L_LO",
+        "clockBuffers": [
+          "sg13g2_buf_1",
+          "sg13g2_buf_2",
+          "sg13g2_buf_4",
+          "sg13g2_buf_8"
+        ],
+        "clockRootBuffer": "sg13g2_buf_16",
+        "fillers": [
+          "sg13g2_fill_1",
+          "sg13g2_fill_2",
+          "sg13g2_fill_4",
+          "sg13g2_fill_8"
+        ],
+        "site": "CoreSite"
+      },
+      "tracks": [
+        {
+          "layer": "Metal1",
+          "xPitch": 0.48,
+          "yPitch": 0.42
+        },
+        {
+          "layer": "Metal2",
+          "xPitch": 0.48,
+          "yPitch": 0.42
+        },
+        {
+          "layer": "Metal3",
+          "xPitch": 0.48,
+          "yPitch": 0.42
+        },
+        {
+          "layer": "Metal4",
+          "xPitch": 0.48,
+          "yPitch": 0.42
+        },
+        {
+          "layer": "Metal5",
+          "xPitch": 0.48,
+          "yPitch": 0.42
+        },
+        {
+          "layer": "TopMetal1",
+          "xPitch": 3.28,
+          "yPitch": 3.28,
+          "xOffset": 1.64,
+          "yOffset": 1.64
+        },
+        {
+          "layer": "TopMetal2",
+          "xPitch": 4,
+          "yPitch": 4,
+          "xOffset": 2,
+          "yOffset": 2
+        }
+      ],
+      "wireRcLayer": "Metal3",
+      "rcxRulesDir": "libs.tech/librelane/openrcx",
+      "rcxRules": "IHP_rcx_patterns.rules",
+      "container": "ghcr.io/tinytapeout/openlane2:ihp-v3.0.0.dev23",
+      "containerDigest": "sha256:0f09f8ac9da2c6a31595c8eb07de27844a2efd8a172ee28fe9b52ae2b86c9035",
+      "toolVersions": {
+        "yosys": "0.46+e97731b9dda91fa5fa53ed87df7c34163ba59a41",
+        "openroad": "87af90f72f3f9be1fdfa1d886f0dd8d8b8f34694",
+        "klayout": "0.29.10"
+      },
+      "toolRuns": {
+        "yosys": "container",
+        "openroad": "container",
+        "klayout": "container"
+      },
+      "sramMacroWidthMm": 1.52016,
+      "sramMacroHeightMm": 0.6183
+    },
+    "bindingNote": "",
+    "pdkCommit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+    "stdcellLib": "sg13g2_stdcell_typ_1p20V_25C.lib",
+    "sramLib": "RM_IHPSG13_1P_8192x32_c4_typ_1p20V_25C.lib",
+    "measuredIn": "ghcr.io/tinytapeout/openlane2:ihp-v3.0.0.dev23@sha256:0f09f8ac9da2c6a31595c8eb07de27844a2efd8a172ee28fe9b52ae2b86c9035"
+  },
+  "planDigest": "92079a3d51fefe99118e949dc698c4fa3d5f723846d276883496f0103078e889",
+  "startedAt": "",
+  "finishedAt": "2026-11-24T08:49:05Z",
+  "stages": [
+    {
+      "name": "synth",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "measure",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "padframe",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "place",
+      "status": "fail",
+      "exitCode": 1
+    },
+    {
+      "name": "route",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "detail",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "finish",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "assemble",
+      "status": "pass",
+      "exitCode": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "harden/constraints/top.sdc",
+      "bytes": 53,
+      "sha256": "b5b26c9015b5541c4f210658bbc39d1bf7a541450e20a65d2da3fef8fb7517a4"
+    },
+    {
+      "path": "harden/netlist/top_netlist.v",
+      "bytes": 6079874,
+      "sha256": "e4d06e219e8611553f2279243f8fb91f9052b48f4416ddba2fe7ddf05d28dced"
+    },
+    {
+      "path": "harden/pnr/top_placed.def",
+      "bytes": 43954155,
+      "sha256": "75b234b35826477a9cd8d732b4b2e246d1ef66429b36b7e532ea2c740ea51719"
+    },
+    {
+      "path": "harden/pnr/top_routed.def",
+      "bytes": 43954221,
+      "sha256": "b34419091e665383b628bb76f9404268fd6942961dfe5414de3e69a7871980f6"
+    },
+    {
+      "path": "harden/pnr/top.route.guide",
+      "bytes": 14747811,
+      "sha256": "6036a582c44e6042634ca3934ae1fa97b266e980959868067e09ae70e8dcd73b"
+    },
+    {
+      "path": "harden/pnr/top_detail.def",
+      "bytes": 100397897,
+      "sha256": "97c84ae4876528e51b09b0e90b5c95854a999c0769950ecc65d482264617c7f1"
+    },
+    {
+      "path": "harden/pnr/top_final.def",
+      "bytes": 100397897,
+      "sha256": "97c84ae4876528e51b09b0e90b5c95854a999c0769950ecc65d482264617c7f1"
+    },
+    {
+      "path": "harden/reports/top_drc.rpt",
+      "bytes": 118,
+      "sha256": "0859302fb928e50e73dbf0b6da7080c13b3480396d5ebac4bd416509576f1993"
+    },
+    {
+      "path": "harden/reports/top_timing.rpt",
+      "bytes": 507,
+      "sha256": "630d24f487bcebd5fb0093cf8533893dd55e96d1efd06a23733f99346df61bb5"
+    },
+    {
+      "path": "harden/gds/top_placed.gds",
+      "bytes": 3517752,
+      "sha256": "6b35c84d2bc2845ad5fbd7013ddc86d8e2a020d5c0b9a43fde4d4d712baa3f64"
+    },
+    {
+      "path": "harden/gds/top_routed.gds",
+      "bytes": 143063732,
+      "sha256": "7e7914af1eb825da2c5cd7c20935e607bdee63fef660216f5192ab3576e63011"
+    },
+    {
+      "path": "docs/screenshots/pnr-device.png",
+      "bytes": 22322,
+      "sha256": "4a4e760d78ec0856b306b87e1e907ad14fe6639c1367ef98c226a6c9ab00bd7a"
+    },
+    {
+      "path": "docs/screenshots/pnr-routes.png",
+      "bytes": 2867262,
+      "sha256": "86eda597e84198d492ec3cd9dc2dc4c6bbaeb7ff7256d22dff89f46435cc3904"
+    }
+  ],
+  "metrics": {
+    "drcSource": "top_drc.rpt",
+    "drcViolationCount": 1,
+    "staSource": "top_wns.rpt",
+    "worstNegativeSlackNs": -3.3687,
+    "totalNegativeSlackNs": -246.337,
+    "powerSource": "top_power.rpt",
+    "totalPowerWatts": 0.0243
+  },
+  "notes": [
+    "Flat-port top: Yosys cannot elaborate the interface-based reference top.",
+    "The CPU is PicoRV32 (ISC) configured as RV32IMC with AXI4-Lite.",
+    "The boot ROM is 1 KiB. The remaining ROM aperture is a firmware boundary, not a second macro.",
+    "Peripheral blocks are AXI register-file models in this reference; production UART/SPI/I2C/link IP is a separate choice.",
+    "A completed flow proves local P&R reproducibility. The signoff stage extracts parasitics and reports STA/power, but PDK DRC/LVS, package qualification and tape-out signoff remain separate."
+  ],
+  "partition": {
+    "planDigest": "1cd6be2fdaafd0bfe6544d1e4eee3f9e6263e0effc14a6f81809a42f67e463b4",
+    "partitionCount": 4,
+    "partitions": [
+      {
+        "id": "p0_0",
+        "status": "skipped",
+        "exitCode": null
+      },
+      {
+        "id": "p0_1",
+        "status": "skipped",
+        "exitCode": null
+      },
+      {
+        "id": "p1_0",
+        "status": "skipped",
+        "exitCode": null
+      },
+      {
+        "id": "p1_1",
+        "status": "skipped",
+        "exitCode": null
+      }
+    ],
+    "stitchExecuted": false,
+    "boundaryRouted": false,
+    "boundaryState": "unknown"
+  }
+}

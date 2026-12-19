@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "photonip.routing/v1",
+  "blockId": "photonip.router.adaptive1x4",
+  "wavelengthNm": 1550,
+  "defaultPort": "through",
+  "channels": [
+    {
+      "port": "out1",
+      "resonanceNm": 1550,
+      "dropFraction": 1.3119685494088992e-65,
+      "fsrNm": 0
+    },
+    {
+      "port": "out2",
+      "resonanceNm": 1550,
+      "dropFraction": 3.4991431683288476e-33,
+      "fsrNm": 0
+    },
+    {
+      "port": "out3",
+      "resonanceNm": 1550,
+      "dropFraction": 0.933254300796991,
+      "fsrNm": 0
+    },
+    {
+      "port": "out4",
+      "resonanceNm": 1550,
+      "dropFraction": 0,
+      "fsrNm": 0
+    }
+  ]
+}

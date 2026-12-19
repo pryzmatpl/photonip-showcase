@@ -1,0 +1,322 @@
+{
+  "schemaVersion": "photonip.device-manifest/v1",
+  "deviceId": "photonip.granit.lmx",
+  "verdict": "blueprint-complete",
+  "artefacts": [
+    {
+      "path": "device.json",
+      "bytes": 117678,
+      "sha256": "48003c3c764805d098d01e997a2c010e73638d9b38014f3d6c8e4a907e13a884"
+    },
+    {
+      "path": "wiring.json",
+      "bytes": 68914,
+      "sha256": "02276555af395df78823138ced327eef1f22472de8bca22c5c3c656c0a8713ff"
+    },
+    {
+      "path": "floorplan.json",
+      "bytes": 4173,
+      "sha256": "6326659a79b938040dee7e62ad24cf832d8d6d0306fd0acf03bde5796c2518bf"
+    },
+    {
+      "path": "blueprint.svg",
+      "bytes": 23784,
+      "sha256": "27b8446c0792c77f562c19c086abb7ce8a15dd8190ec35fee1b480a87f184456"
+    },
+    {
+      "path": "index.html",
+      "bytes": 45145,
+      "sha256": "8fde83deb20c9ea5d3f7e5f2a4f5cb3ec3e77565e46cb1ce2b503c3cbdd35736"
+    },
+    {
+      "path": "layout.gds",
+      "bytes": 9616,
+      "sha256": "4e68ce0bafc59db6bdaa1b7db573ff87dbbd4569214e74654a2488e18141550d"
+    },
+    {
+      "path": "gds/photonip_granit_lmx.gds",
+      "bytes": 9616,
+      "sha256": "4e68ce0bafc59db6bdaa1b7db573ff87dbbd4569214e74654a2488e18141550d"
+    },
+    {
+      "path": "lef/photonip_granit_lmx.lef",
+      "bytes": 5266,
+      "sha256": "3d59e2789e450ae52f26165d4de237c06f91a2ad1a234889b1c2e4c352e0e001"
+    },
+    {
+      "path": "def/photonip_granit_lmx.def",
+      "bytes": 6076,
+      "sha256": "5ef7f2956a91c6cad43577c1d92a004e286416e6fc72779c67795a27e96fb127"
+    },
+    {
+      "path": "scene.json",
+      "bytes": 48753,
+      "sha256": "f8d3d99ada7aefdb7f0a0c36bc8624929f5a7c1434fe4f7ed9bb2ff59338d251"
+    },
+    {
+      "path": "drc-report.json",
+      "bytes": 1197,
+      "sha256": "db34e68eaf32f2b0db0173ebb13640a969162c8cf88c3896ca1224f7a6253b97"
+    },
+    {
+      "path": "bench-report.json",
+      "bytes": 1733,
+      "sha256": "111d7faac6b23d03425c6f13937afba305d6df76d021588d220330feee6a4a37"
+    },
+    {
+      "path": "simulation.json",
+      "bytes": 1043,
+      "sha256": "ec5ecec37c72161b05572f9492191edb21f1dfb78c8c95d1d83e4ff6672fbd84"
+    },
+    {
+      "path": "bench/program.hex",
+      "bytes": 945,
+      "sha256": "2f0e7f0b423c058d747e307d0ab36a4f0dd26cc30f5b11edc131d9ef83eaafe6"
+    },
+    {
+      "path": "bench/program.asm",
+      "bytes": 3852,
+      "sha256": "545bb541d12b5b92a936fbcc5e01d90efa212f7f9350bb3752c8cbff7c8f82c5"
+    },
+    {
+      "path": "bench/vectors.json",
+      "bytes": 13355,
+      "sha256": "9f718d5a5ce54e6450a9f2f7202733403c0683f6cbc7d30104f91575a6b3763b"
+    },
+    {
+      "path": "bench/vectors.svh",
+      "bytes": 93730,
+      "sha256": "23e264e414896026705a705c32162b70d11820ce498a03c32874e666590031ba"
+    },
+    {
+      "path": "readiness.json",
+      "bytes": 772,
+      "sha256": "0dba4b487e3ff5009773f9b7dc67b2ea9680f72ba002bec7b0c6036b27c4ec6d"
+    },
+    {
+      "path": "rtl/photonip_granit_lmx_pkg.sv",
+      "bytes": 2431,
+      "sha256": "35e1a64830b7a979729faa1cd5dc2bd1f2ea32bbf03d57bfc8dfc39a36bc2226"
+    },
+    {
+      "path": "rtl/photonip_granit_lmx_axi_if.sv",
+      "bytes": 1295,
+      "sha256": "68ab1cb943eb4e80b01e79bb6e5a03de8ab189b8847b715d3dd749db03162bce"
+    },
+    {
+      "path": "rtl/photonip_granit_lmx_crossbar.sv",
+      "bytes": 5361,
+      "sha256": "8b0a75c1cdea281d62e0d88b94305905e8c20daaba26c683e95d962d80c5fa7b"
+    },
+    {
+      "path": "rtl/photonip_granit_lmx_axi_memory.sv",
+      "bytes": 3085,
+      "sha256": "d25df2bfa6c7adb216b80ca785175db576568ca807a41dcf3bab38c4492cfeb5"
+    },
+    {
+      "path": "rtl/photonip_granit_lmx_axi_regfile.sv",
+      "bytes": 1925,
+      "sha256": "d68c45dc82e560de3a0cc8bcc14948f10f0c4b8c6fe89156699358436d25dfef"
+    },
+    {
+      "path": "rtl/photonip_granit_lmx_npu_flat.sv",
+      "bytes": 8832,
+      "sha256": "8ead2220ff8fe80e1cd9c1e8eb3e31481ad35be36d6f6da7adafe2fa37aef4da"
+    },
+    {
+      "path": "rtl/photonip_granit_lmx_npu.sv",
+      "bytes": 1663,
+      "sha256": "00e6d4fd64bd6f6ce535cc4408a9a4941d2b3624b354c55e2370e8426d76b923"
+    },
+    {
+      "path": "rtl/photonip_granit_lmx_rv32imc_wrapper.sv",
+      "bytes": 624,
+      "sha256": "0751a3d7399a63c818e3709585647fd5e6e43661615324d24d4d6c8236f48cdf"
+    },
+    {
+      "path": "rtl/photonip_granit_lmx.sv",
+      "bytes": 4136,
+      "sha256": "89a96e2136b282cf19001c0fae15d8fd18f67ec75a10429f7b1cee4e3cdafb50"
+    },
+    {
+      "path": "bench/tb_photonip_granit_lmx.sv",
+      "bytes": 4800,
+      "sha256": "bb47a375e5b5eb031d3237d74000f0c2fc87e628ab507cd3b8261309402376d6"
+    },
+    {
+      "path": "constraints/photonip_granit_lmx.sdc",
+      "bytes": 391,
+      "sha256": "49c3590a5c672be57971837afe8da0e0188ea878d42b656a0a77ca248f9b9a07"
+    },
+    {
+      "path": "flow/openlane.json",
+      "bytes": 1059,
+      "sha256": "df62c4fc40c572cf947bc2cae5dd524d650961b370a0f2ee8f9bf5857d008a8b"
+    },
+    {
+      "path": "flow/openlane-npu.json",
+      "bytes": 671,
+      "sha256": "6586421e780cf27f3cd6c10f6e36346f9b8eecaf6b3302bf5af38f98fafe3ffe"
+    },
+    {
+      "path": "ip-manifest.json",
+      "bytes": 1170,
+      "sha256": "fee3c6abadd8e84ca449f1b2ed7ed4b81bb22e32df47e703f3caca492177907d"
+    },
+    {
+      "path": "rtl/README.md",
+      "bytes": 3259,
+      "sha256": "4fee478f735b63ff72b643d3f406aaf2c1155cdb9211c7786408da5a6bb8960a"
+    },
+    {
+      "path": "harden/hardening-plan.json",
+      "bytes": 15459,
+      "sha256": "4e591b4c4b4df56a803fd641e58fd2337ac1c5578238131f68248c3d266fb95a"
+    },
+    {
+      "path": "harden/README.md",
+      "bytes": 4114,
+      "sha256": "de3518b606d15b98755238dcea067abca2ceded695d1dc7c622fd103ae82c156"
+    },
+    {
+      "path": "harden/constraints/top.sdc",
+      "bytes": 53,
+      "sha256": "b5b26c9015b5541c4f210658bbc39d1bf7a541450e20a65d2da3fef8fb7517a4"
+    },
+    {
+      "path": "harden/rtl/photonip_axi_crossbar_flat.sv",
+      "bytes": 6914,
+      "sha256": "aa1a03d6679efdb569e10c64c6d2eaa1a323a41fe549413f0830421f4de38042"
+    },
+    {
+      "path": "harden/rtl/photonip_axi_sram_256k.sv",
+      "bytes": 10970,
+      "sha256": "2ef71ab18cd521dcfd2bf2629165df14d518a12003f717f501798537c5b2f46c"
+    },
+    {
+      "path": "harden/rtl/photonip_npu_sram_64k.sv",
+      "bytes": 1781,
+      "sha256": "cab5bd95baf56818f0848be006a6ae351f2db6f58786b74d88bbe71247d256cb"
+    },
+    {
+      "path": "harden/rtl/photonip_axi_regfile_flat.sv",
+      "bytes": 2575,
+      "sha256": "bf6f64646a912d711f6b4c3cad86a0328bfcef096b46a12273882aadd1a21f24"
+    },
+    {
+      "path": "harden/rtl/photonip_boot_rom_1k.sv",
+      "bytes": 2571,
+      "sha256": "7e1c08443214fb630f8df80bec26baa7d5c24ee98fd50a748bbbc4ac6a185fc5"
+    },
+    {
+      "path": "harden/rtl/picorv32.v",
+      "bytes": 94657,
+      "sha256": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622"
+    },
+    {
+      "path": "harden/rtl/PICORV32-LICENSE",
+      "bytes": 777,
+      "sha256": "041ebc727233e5bf096dd41260cbb81014d3d29ca007a15f3b1807d4e9ff288e"
+    },
+    {
+      "path": "harden/rtl/photonip_granit_lmx_flat.sv",
+      "bytes": 13692,
+      "sha256": "1e1e00c7253aa0f975c1496a2da6cbbfc6a61246a6a44c535ed6f1f1345040e8"
+    },
+    {
+      "path": "harden/rtl/photonip_granit_lmx_npu_flat.sv",
+      "bytes": 8992,
+      "sha256": "e2a068b30621a38f0672c4180f11f45c451716bb7d02192710d2766b8354c62c"
+    },
+    {
+      "path": "harden/synth.sh",
+      "bytes": 2493,
+      "sha256": "dd37075b78d4a9200672f329506a8e854ddb3aebe3e1874c162617cda1357bce"
+    },
+    {
+      "path": "harden/place.tcl",
+      "bytes": 11363,
+      "sha256": "b33920443ee8e61ae6b49a952a4200ad439029098f7e1582b1d77af8ecb287a6"
+    },
+    {
+      "path": "harden/route.tcl",
+      "bytes": 276,
+      "sha256": "f259e571c8ba7c5f91cf5a1987175e097b72f2a670c5dac28757b449ed8d5294"
+    },
+    {
+      "path": "harden/detail.tcl",
+      "bytes": 1098,
+      "sha256": "b0dc019fbe589f81ee942edc3b042be2e4b78ff5c5b9816d549c0da8a1e3ec63"
+    },
+    {
+      "path": "harden/finish.tcl",
+      "bytes": 793,
+      "sha256": "d83c5fdcda2d11a3e3dfff9117cb0c64e3af79014035a01b1c94f3a6a2593716"
+    },
+    {
+      "path": "harden/measure_area.py",
+      "bytes": 6396,
+      "sha256": "b9f7c9532d9aba9ae4d39de2c40752f04ba57974c7d9152bb59ca0efe0987616"
+    },
+    {
+      "path": "harden/pdn.tcl",
+      "bytes": 9770,
+      "sha256": "b71f9d85f399642a2dab2f989ea24440779a913363057e554245ee056ee9474f"
+    },
+    {
+      "path": "harden/padframe.py",
+      "bytes": 60741,
+      "sha256": "5e4dd684cf781c9e316251f6e9f11bce9a5c46dea732973c002cd0c0f029d935"
+    },
+    {
+      "path": "harden/ir-em.tcl",
+      "bytes": 14136,
+      "sha256": "464c38c1bd1d460eeb099316e05c22b3c35570d8615cac5ce2fa4aaa02c28f36"
+    },
+    {
+      "path": "harden/ir-em-report.py",
+      "bytes": 36525,
+      "sha256": "ef89998c1129f6c95bdf8b7c90243faf9769726010127679cf5adf52bf08c921"
+    },
+    {
+      "path": "harden/assemble.py",
+      "bytes": 6745,
+      "sha256": "db345779a0c08f8fb327e31cdb8fecc625258d0b3a1757f6e91ad9fa11bab508"
+    },
+    {
+      "path": "harden/def2gds.py",
+      "bytes": 6359,
+      "sha256": "b14ddc9015dd51917b0a3d4ef605957ee9a05f1da3b76ec54e87d2026d3487ae"
+    },
+    {
+      "path": "harden/fix_tie_nets.py",
+      "bytes": 921,
+      "sha256": "570d75283f611928103b27f153c4b11113f456f661b8cd01b92e10147da81bdf"
+    },
+    {
+      "path": "harden/reclassify_nets.py",
+      "bytes": 899,
+      "sha256": "a30c4bed437375bbf59dd0d85cbc7c7d43a750f16be70d7dde2cf76cf42d6152"
+    },
+    {
+      "path": "harden/report.py",
+      "bytes": 7021,
+      "sha256": "530ad3120ca8a08ea312dabbe9b2432df2978927c2e0920860e0340c7f2e9b0d"
+    },
+    {
+      "path": "harden/verify_toolchain.py",
+      "bytes": 4234,
+      "sha256": "83871d4bee9438afffd26833c43bcbf2991ea653e0cfc250154cc856007f3af9"
+    },
+    {
+      "path": "harden/run.sh",
+      "bytes": 9334,
+      "sha256": "3e6726a6e2f0c7e991c8743e3a7548b15d83d335e4f07e9c19fe36ce4c37cd0f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7843,
+      "sha256": "c99cb657334b5a4db844770f0bd3e8ff2fd522f6fc770a48628e0390a29b7e8e"
+    }
+  ]
+}

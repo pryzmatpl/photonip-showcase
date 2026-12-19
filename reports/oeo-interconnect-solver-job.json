@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "photonip.solver-job/v1",
+  "blockId": "photonip.oeo.interconnect",
+  "parameters": {
+    "wavelengthNm": 1550,
+    "widthUm": 0.5,
+    "lengthUm": 200,
+    "responsivityAW": 0.9,
+    "modulatorVpiV": 2.5,
+    "biasV": 2.2,
+    "bandwidthGHz": 25,
+    "loadOhm": 50,
+    "lossDbPerCm": 2
+  },
+  "gridSpacingNm": 25,
+  "wavelengthNm": 1550,
+  "outPath": "/home/node/.jaisiu/workspace/jaisiu/runs/four-chip-showcase/oeo-interconnect/solver-result.json"
+}

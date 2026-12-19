@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "photonip.solver-job/v1",
+  "blockId": "photonip.router.adaptive1x4",
+  "parameters": {
+    "wavelengthNm": 1550,
+    "widthUm": 0.5,
+    "armSeparationUm": 8,
+    "phaseEfficiencyRadPerUm": 0.035,
+    "excessLossDb": 0.15,
+    "select": 3,
+    "seed": 1017,
+    "lossDbPerCm": 2
+  },
+  "gridSpacingNm": 25,
+  "wavelengthNm": 1550,
+  "outPath": "/home/node/.jaisiu/workspace/jaisiu/runs/four-chip-showcase/adaptive-router/solver-result.json"
+}

@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "photonip.four-chip-showcase/v1",
+  "generatedAt": "2026-11-14T13:18:36.383Z",
+  "note": "Deterministic PhotonIP output. Devices are IHP SG13G2 blueprint packages; the photonic blocks are IHP SG13G2 DRC-checked TinyTapeout candidates. None is a foundry sign-off or silicon.",
+  "chips": [
+    {
+      "kind": "device",
+      "id": "granit-lmx-32",
+      "prompt": "a 32-bit RISC-V inference SoC compatible with PolskiKrzem Granit LMX, 16x16 INT8 NPU, 200 MHz, IHP SG13G2",
+      "deviceId": "photonip.granit.lmx",
+      "title": "Granit LMX — edge inference SoC",
+      "profile": "polskikrzem.granit.lmx",
+      "isa": "RV32IMC",
+      "abi": "ilp32",
+      "xlen": 32,
+      "clockMHz": 200,
+      "npu": "16×16 INT8",
+      "dieMm": "2.6 × 2.6 mm",
+      "sramKiB": 256,
+      "process": "IHP SG13G2 (130 nm)",
+      "benchPassed": true,
+      "benchVectors": 4,
+      "drcPassed": true,
+      "drcViolations": 0,
+      "readiness": {
+        "verdict": "blueprint-complete",
+        "blockers": [],
+        "warnings": [
+          "GDS is a floorplan with block footprints, pads, power grid and bus spines; it is not placed-and-routed.",
+          "Bench is a functional RV32IMC + NPU model, not RTL or gate-level simulation.",
+          "RTL has not been linted, synthesized or timed in this environment; the core is an external IP choice.",
+          "The full-die hardening flow is generated under harden/ but is not executed by the device command.",
+          "The device is ISA/integration compatible with the Granit class; it is not pin, package or mask compatible.",
+          "Block areas and powers are architectural estimates, not characterised numbers.",
+          "Density rules are not evaluated on this floorplan; run them on a filled layout."
+        ]
+      },
+      "tapeoutVerdict": null,
+      "artefacts": 66,
+      "outDir": "/mnt/temp2/PRIZM/Workspace/jaisiu/runs/four-chip-showcase/granit-lmx-32"
+    },
+    {
+      "kind": "device",
+      "id": "xr64-64",
+      "prompt": "a 64-bit RV64IM XR compute subsystem with a 64x64 INT8 NPU, 800 MHz, 3 W envelope, IHP SG13G2 physical flow",
+      "deviceId": "photonip.xr64.lp",
+      "title": "PRIZM XR64 — low-power 64-bit XR compute subsystem",
+      "profile": "photonip.xr64.lp",
+      "isa": "RV64IM",
+      "abi": "lp64",
+      "xlen": 64,
+      "clockMHz": 800,
+      "npu": "64×64 INT8",
+      "dieMm": "1.4 × 1.4 mm",
+      "sramKiB": 256,
+      "process": "3 nm-class profile / IHP SG13G2 physical flow",
+      "benchPassed": true,
+      "benchVectors": 4,
+      "drcPassed": true,
+      "drcViolations": 0,
+      "readiness": {
+        "verdict": "blueprint-complete",
+        "blockers": [],
+        "warnings": [
+          "GDS is a floorplan with block footprints, pads, power grid and bus spines; it is not placed-and-routed.",
+          "Bench is a functional RV64IM + NPU model, not RTL or gate-level simulation.",
+          "RTL has not been linted, synthesized or timed in this environment; the core is an external IP choice.",
+          "The full-die hardening flow is generated under harden/ but is not executed by the device command.",
+          "The device is ISA/integration compatible with the Granit class; it is not pin, package or mask compatible.",
+          "Block areas and powers are architectural estimates, not characterised numbers.",
+          "Density rules are not evaluated on this floorplan; run them on a filled layout."
+        ]
+      },
+      "tapeoutVerdict": null,
+      "artefacts": 68,
+      "outDir": "/mnt/temp2/PRIZM/Workspace/jaisiu/runs/four-chip-showcase/xr64-64"
+    },
+    {
+      "kind": "photonic",
+      "id": "adaptive-router",
+      "prompt": "an adaptive 1x4 photonic router with a pseudo-random trim mask, select output 3, seed 1017, at 1550 nm",
+      "blockId": "photonip.router.adaptive1x4",
+      "title": "Adaptive 1×4 photonic router",
+      "parameters": {
+        "wavelengthNm": 1550,
+        "widthUm": 0.5,
+        "armSeparationUm": 8,
+        "phaseEfficiencyRadPerUm": 0.035,
+        "excessLossDb": 0.15,
+        "select": 3,
+        "seed": 1017,
+        "lossDbPerCm": 2
+      },
+      "drcPassed": true,
+      "drcViolations": 0,
+      "readiness": "tapeout-candidate",
+      "blockers": [],
+      "metrics": {
+        "selected_port_fraction": 0.933254300796991,
+        "worst_off_port_fraction": 3.4991431683288476e-33,
+        "total_fraction": 0.933254300796991,
+        "extinction_ratio_db": 149.70000000000002,
+        "insertion_loss_db": 0.3512000000000002,
+        "trim_phase_error_rad": 0,
+        "mask_length_error_um": 2.842170943040401e-14,
+        "mask_segment_count": 34,
+        "mask_length_cv": 0.5037636840325104,
+        "mask_seed": 1017,
+        "select": 3,
+        "phase_efficiency_rad_per_um": 0.035,
+        "heater_phase_1_rad": 3.141592653589793,
+        "heater_phase_2_rad": 3.141592653589793,
+        "heater_phase_3_rad": 0,
+        "output1_fraction": 1.3119685494088992e-65,
+        "output2_fraction": 3.4991431683288476e-33,
+        "output3_fraction": 0.933254300796991,
+        "output4_fraction": 0
+      },
+      "routingTable": [
+        {
+          "port": "out1",
+          "dropFraction": 1.3119685494088992e-65,
+          "resonanceNm": 1550
+        },
+        {
+          "port": "out2",
+          "dropFraction": 3.4991431683288476e-33,
+          "resonanceNm": 1550
+        },
+        {
+          "port": "out3",
+          "dropFraction": 0.933254300796991,
+          "resonanceNm": 1550
+        },
+        {
+          "port": "out4",
+          "dropFraction": 0,
+          "resonanceNm": 1550
+        }
+      ],
+      "artefacts": 15,
+      "outDir": "/mnt/temp2/PRIZM/Workspace/jaisiu/runs/four-chip-showcase/adaptive-router"
+    },
+    {
+      "kind": "photonic",
+      "id": "oeo-interconnect",
+      "prompt": "an optical-to-electrical interconnect at 1550 nm with responsivity 0.9 and 25 GHz bandwidth",
+      "blockId": "photonip.oeo.interconnect",
+      "title": "Optical-to-electrical interconnect",
+      "parameters": {
+        "wavelengthNm": 1550,
+        "widthUm": 0.5,
+        "lengthUm": 200,
+        "responsivityAW": 0.9,
+        "modulatorVpiV": 2.5,
+        "biasV": 2.2,
+        "bandwidthGHz": 25,
+        "loadOhm": 50,
+        "lossDbPerCm": 2
+      },
+      "drcPassed": true,
+      "drcViolations": 0,
+      "readiness": "tapeout-candidate",
+      "blockers": [],
+      "metrics": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.54,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      },
+      "artefacts": 14,
+      "outDir": "/mnt/temp2/PRIZM/Workspace/jaisiu/runs/four-chip-showcase/oeo-interconnect"
+    }
+  ],
+  "totals": {
+    "chips": 4,
+    "drcPassing": 4,
+    "benchPassing": 2,
+    "artefacts": 163
+  }
+}

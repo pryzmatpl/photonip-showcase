@@ -1,0 +1,667 @@
+{
+  "schemaVersion": "photonip.sweep/v1",
+  "blockId": "photonip.oeo.interconnect",
+  "parameter": "lengthUm",
+  "unit": "µm",
+  "primaryMetric": "insertion_loss_db",
+  "points": [
+    {
+      "x": 50,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.51,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 98.75,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.51975,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 147.5,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.5295,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 196.25,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.53925,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 245,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.549,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 293.75,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.55875,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 342.5,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.5685,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 391.25,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.57825,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 440,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.588,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 488.75,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.59775,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 537.5,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.6075,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 586.25,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.61725,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 635,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.627,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 683.75,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.63675,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 732.5,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.6465,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 781.25,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.65625,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 830,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.666,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 878.75,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.67575,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 927.5,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.6855,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 976.25,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.69525,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1025,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.705,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1073.75,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.71475,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1122.5,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.7245,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1171.25,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.7342500000000001,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1220,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.744,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1268.75,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.7537499999999999,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1317.5,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.7635000000000001,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1366.25,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.77325,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1415,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.7829999999999999,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1463.75,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.7927500000000001,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1512.5,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.8025,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1561.25,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.81225,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1610,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.8220000000000001,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1658.75,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.83175,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1707.5,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.8415,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1756.25,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.8512500000000001,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1805,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.861,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1853.75,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.87075,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1902.5,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.8805000000000001,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 1951.25,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.89025,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    },
+    {
+      "x": 2000,
+      "y": {
+        "optical_input_mw": 1,
+        "responsivity_a_per_w": 0.9,
+        "photocurrent_ma": 0.9,
+        "electrical_output_mv": 45,
+        "conversion_gain_db": -26.935749724493125,
+        "modulator_vpi_v": 2.5,
+        "bias_v": 2.2,
+        "extinction_ratio_db": 14.39024451713486,
+        "insertion_loss_db": 0.9,
+        "electro_optic_bandwidth_ghz": 25,
+        "power_mw": 3.1900000000000004
+      }
+    }
+  ],
+  "errorBand": 0.35,
+  "modelReference": "Analytic photodetector + 50 Ω load + Mach–Zehnder link budget"
+}

@@ -1,0 +1,9 @@
+{
+  "assetBytes": 24618500,
+  "assetFile": "granit_top_routed.gds.gz",
+  "assetSha256": "eec5376dfe1a80da377a0226fdb80d64dd0482962a0abb13c55d06ab1b42eefc",
+  "schemaVersion": "showcase.routed-asset/v1",
+  "sourceBytes": 143063732,
+  "sourceFile": "top_routed.gds",
+  "sourceSha256": "7e7914af1eb825da2c5cd7c20935e607bdee63fef660216f5192ab3576e63011"
+}

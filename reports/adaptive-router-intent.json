@@ -1,0 +1,16 @@
+{
+  "prompt": "an adaptive 1x4 photonic router with a pseudo-random trim mask, select output 3, seed 1017, at 1550 nm",
+  "blockId": "photonip.router.adaptive1x4",
+  "rationale": "matched on adaptive-router/pseudo-random-mask/trim-mask keywords",
+  "parameters": {
+    "wavelengthNm": 1550,
+    "widthUm": 0.5,
+    "armSeparationUm": 8,
+    "phaseEfficiencyRadPerUm": 0.035,
+    "excessLossDb": 0.15,
+    "select": 3,
+    "seed": 1017,
+    "lossDbPerCm": 2
+  },
+  "unparsed": []
+}

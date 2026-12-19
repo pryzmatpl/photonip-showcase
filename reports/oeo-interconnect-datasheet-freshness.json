@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "photonip.datasheet-freshness/v1",
+  "runPath": "oeo-interconnect",
+  "blockId": "photonip.oeo.interconnect",
+  "datasheetPath": "datasheet.html",
+  "datasheetDigest": "sha256:1f1285127695a909a9d9e8e1a8628011fda451f9c2978c2e2b29d8faa8f1d1fd",
+  "inputs": [
+    {
+      "path": "simulation.json",
+      "digest": "sha256:deb451c98b87613e38ebdacee91cab9b6f9e975d999f1460539547c85a6c8265",
+      "bytes": 19396,
+      "mtime": "2026-11-14T13:19:33.443Z",
+      "role": "simulation"
+    },
+    {
+      "path": "drc-report.json",
+      "digest": "sha256:2e4f0a878b899b33983e19eb2f55cb72b9850ce46fede963be6c5a26716f8acb",
+      "bytes": 1203,
+      "mtime": "2026-11-14T13:19:33.442Z",
+      "role": "drc-report"
+    },
+    {
+      "path": "readiness.json",
+      "digest": "sha256:d9e427c133f4daadd15d23846fc7200e92a34ab854e08ad953cb7b3fff097558",
+      "bytes": 5133,
+      "mtime": "2026-11-14T13:19:33.443Z",
+      "role": "readiness"
+    },
+    {
+      "path": "solver-result.json",
+      "digest": "sha256:48cc2097febd2d607b4c552f06501aec9dc039d94496ea7cd5759b29a28231ab",
+      "bytes": 50918,
+      "mtime": "2026-11-28T09:00:58.890Z",
+      "role": "solver-result"
+    },
+    {
+      "path": "behavioural-model.json",
+      "digest": "sha256:e9968e74d11a874217ea065d6c605c8c7e1cc21e3b466a3e8b201c4c6851673f",
+      "bytes": 922,
+      "mtime": "2026-11-14T13:19:33.442Z",
+      "role": "behavioural-model"
+    },
+    {
+      "path": "verification-report.json",
+      "digest": "sha256:49a7664ee2824987d5d905b123569d196e278bce570bdce78da95f6baa46ba9b",
+      "bytes": 1229,
+      "mtime": "2026-11-14T13:19:33.443Z",
+      "role": "verification-report"
+    },
+    {
+      "path": "intent.json",
+      "digest": "sha256:d494fdbcf6e0d21f0ccd25a0ded40cf442cacd1bd06415ec4fdcb32012fe1c1d",
+      "bytes": 477,
+      "mtime": "2026-11-14T13:19:33.442Z",
+      "role": "intent"
+    }
+  ],
+  "deck": {
+    "pdkId": "ihp-sg13g2",
+    "version": "1.0.0",
+    "adapterId": "ihp-sg13g2",
+    "provenance": "unknown",
+    "resolved": true,
+    "digest": "sha256:04da9ac1ebf91f7f77988f2350adff6bce063356e24bbbd933be246ec25eec67"
+  },
+  "renderedAt": "2026-12-18T16:14:29.821Z",
+  "state": "current",
+  "checkedAt": "2026-12-18T16:14:29.821Z"
+}

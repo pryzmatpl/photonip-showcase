@@ -1,0 +1,35 @@
+{
+  "kind": "s_parameter",
+  "metrics": {
+    "optical_input_mw": 1,
+    "responsivity_a_per_w": 0.9,
+    "photocurrent_ma": 0.9,
+    "electrical_output_mv": 45,
+    "conversion_gain_db": -26.935749724493125,
+    "modulator_vpi_v": 2.5,
+    "bias_v": 2.2,
+    "extinction_ratio_db": 14.39024451713486,
+    "insertion_loss_db": 0.54,
+    "electro_optic_bandwidth_ghz": 25,
+    "power_mw": 3.1900000000000004
+  },
+  "validity": {
+    "wavelengthNm": {
+      "min": 1520,
+      "max": 1580
+    },
+    "frequencyHz": {
+      "min": 0,
+      "max": 40000000000
+    },
+    "temperatureK": {
+      "min": 280,
+      "max": 320
+    }
+  },
+  "modelError": {
+    "relativeErrorBound": 0.35,
+    "reference": "Analytic photodetector + 50 Ω load + Mach–Zehnder link budget",
+    "notes": "No FDTD, no extracted RC and no thermal solve. The model bounds the link budget only; it does not claim a measured eye diagram or BER."
+  }
+}

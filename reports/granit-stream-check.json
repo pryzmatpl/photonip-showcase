@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "photonip.stream-check/v1",
+  "ok": true,
+  "gds": "/home/node/.jaisiu/workspace/jaisiu/runs/four-chip-showcase/granit-lmx-32/harden/gds/top_routed.gds",
+  "shapes": 1360836,
+  "cells": 231,
+  "offGridVertices": 0,
+  "danglingReferences": 0,
+  "units": 0.001,
+  "topCell": "photonip_granit_lmx_hardened_routed",
+  "refs": 979941,
+  "reason": null,
+  "checkedAt": "2026-12-05T08:00:50.975Z"
+}
