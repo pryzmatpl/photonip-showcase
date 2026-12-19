@@ -16,3 +16,9 @@ standard-cell, SRAM and I/O libraries are likewise not redistributed here.
 The designs in this repository are reference implementations. They are not
 signed off, they have not been fabricated, and they are not compatible with
 any commercial part. See README.md, section "The honest part, first".
+
+The LPU die, its pictures and its reports originate in the `chipotle`
+repository, whose `asic/` subtree is licensed GPL-3.0. The copyright in
+those files is held by the same author as this repository; the provenance is
+recorded in THIRD-PARTY-LICENSES.md, and the canonical GPL-3.0 copies remain
+available at https://github.com/pryzmatpl/chipotle.

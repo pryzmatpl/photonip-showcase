@@ -297,3 +297,48 @@ jobs:
                   sys.exit(f"refused(too_big_for_a_floorplan): {blueprint}")
               print(f"{blueprint}: {os.path.getsize(blueprint)} B, {digest[:16]} — a floorplan, not a routed die")
           PY2
+
+      - name: Every artefact's licence and provenance is declared
+        # An open release is only useful if its boundaries are stated. This
+        # gate proves that the file listing the provenance of every artefact
+        # still names each upstream repository, and that the repositories
+        # this one draws from are the ones a reader would be sent to.
+        run: |
+          set -euo pipefail
+          python3 - <<'PY2'
+          import os, re, sys
+
+          with open("THIRD-PARTY-LICENSES.md") as handle:
+              text = handle.read()
+
+          # Every upstream repository that a copied artefact came from.
+          SOURCES = ["pryzmatpl/xr64", "pryzmatpl/chipotle"]
+
+          for source in SOURCES:
+              if source not in text:
+                  sys.exit(f"refused(undeclared_provenance): {source} is not named in THIRD-PARTY-LICENSES.md")
+              print(f"{source} is named")
+
+          # The LPU artefacts come from a GPL-3.0 subtree. That must be
+          # recorded, not quietly relicensed.
+          for path in [
+              "gds/lpu_top_routed.gds.gz",
+              "docs/images/lpu-routed-die.png",
+              "reports/lpu-final-metrics.json",
+              "reports/lpu-pdn-record.md",
+          ]:
+              if not os.path.exists(path):
+                  sys.exit(f"refused(missing): {path}")
+              if path not in text:
+                  sys.exit(f"refused(undeclared_provenance): {path} is not declared")
+          if "GPL-3.0" not in text:
+              sys.exit("refused(licence_not_stated): the GPL-3.0 provenance is not stated")
+          print("the GPL-3.0 provenance is stated")
+
+          # The PDK must not be redistributed here.
+          for path in ["gds"]:
+              for name in os.listdir(path):
+                  if "sg13g2" in name.lower() or name.endswith(".lef"):
+                      sys.exit(f"refused(pdk_redistributed): {path}/{name}")
+          print("no PDK deck or LEF abstract is redistributed")
+          PY2
