@@ -319,18 +319,32 @@ jobs:
                   sys.exit(f"refused(undeclared_provenance): {source} is not named in THIRD-PARTY-LICENSES.md")
               print(f"{source} is named")
 
-          # The LPU artefacts come from a GPL-3.0 subtree. That must be
-          # recorded, not quietly relicensed.
+          # EVERY artefact that came from another repository must be
+          # declared by its exact filename. A glob is not enough: the first
+          # version of this gate listed "docs/images/lpu-routed-*.png" and
+          # the CI caught it, because a reader searching for the file's
+          # name would not find it.
           for path in [
               "gds/lpu_top_routed.gds.gz",
+              "gds/lpu-routed-die.gds.gz.manifest.json",
               "docs/images/lpu-routed-die.png",
+              "docs/images/lpu-routed-placement.png",
+              "docs/images/lpu-routed-core.png",
+              "docs/images/lpu-routed-counts.json",
               "reports/lpu-final-metrics.json",
+              "reports/lpu-VPWR-grid-errors-before.rpt",
+              "reports/lpu-VPWR-grid-errors-after.rpt",
+              "reports/lpu-VGND-grid-errors-before.rpt",
+              "reports/lpu-VGND-grid-errors-after.rpt",
+              "reports/lpu-detailed-routing.drc",
+              "reports/lpu-detailed-routing.drc.lyrdb",
               "reports/lpu-pdn-record.md",
+              "reports/lpu-manifest.json",
           ]:
               if not os.path.exists(path):
                   sys.exit(f"refused(missing): {path}")
-              if path not in text:
-                  sys.exit(f"refused(undeclared_provenance): {path} is not declared")
+              if f"`{path}`" not in text:
+                  sys.exit(f"refused(undeclared_provenance): {path} is not declared by its exact name")
           if "GPL-3.0" not in text:
               sys.exit("refused(licence_not_stated): the GPL-3.0 provenance is not stated")
           print("the GPL-3.0 provenance is stated")

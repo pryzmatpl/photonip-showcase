@@ -14,10 +14,18 @@ repository, whose `asic/` subtree is licensed **GPL-3.0**:
 | artefact | origin | upstream licence |
 |---|---|---|
 | `gds/lpu_top_routed.gds.gz` + its manifest | `chipotle` → `asic/ihp-lpu-routed/gds/` | GPL-3.0 |
-| `docs/images/lpu-routed-*.png` | `chipotle` → `asic/ihp-lpu-routed/images/` | GPL-3.0 |
+| `gds/lpu-routed-die.gds.gz.manifest.json` | `chipotle` → `asic/ihp-lpu-routed/gds/` | GPL-3.0 |
+| `docs/images/lpu-routed-die.png` | `chipotle` → `asic/ihp-lpu-routed/images/` | GPL-3.0 |
+| `docs/images/lpu-routed-placement.png` | `chipotle` → `asic/ihp-lpu-routed/images/` | GPL-3.0 |
+| `docs/images/lpu-routed-core.png` | `chipotle` → `asic/ihp-lpu-routed/images/` | GPL-3.0 |
+| `docs/images/lpu-routed-counts.json` | `chipotle` → `asic/ihp-lpu-routed/images/` | GPL-3.0 |
 | `reports/lpu-final-metrics.json` | `chipotle` → `asic/ihp-lpu-routed/reports/` | GPL-3.0 |
-| `reports/lpu-VPWR-grid-errors-*.rpt` | `chipotle` → `asic/ihp-lpu-routed/` | GPL-3.0 |
-| `reports/lpu-detailed-routing.drc{,.lyrdb}` | `chipotle` → `asic/ihp-lpu-routed/` | GPL-3.0 |
+| `reports/lpu-VPWR-grid-errors-before.rpt` | `chipotle` → `asic/ihp-lpu-routed/reports/` | GPL-3.0 |
+| `reports/lpu-VPWR-grid-errors-after.rpt` | `chipotle` → `asic/ihp-lpu-routed/pdn/` | GPL-3.0 |
+| `reports/lpu-VGND-grid-errors-before.rpt` | `chipotle` → `asic/ihp-lpu-routed/reports/` | GPL-3.0 |
+| `reports/lpu-VGND-grid-errors-after.rpt` | `chipotle` → `asic/ihp-lpu-routed/pdn/` | GPL-3.0 |
+| `reports/lpu-detailed-routing.drc` | `chipotle` → `asic/ihp-lpu-routed/reports/` | GPL-3.0 |
+| `reports/lpu-detailed-routing.drc.lyrdb` | `chipotle` → `asic/ihp-lpu-routed/reports/` | GPL-3.0 |
 | `reports/lpu-pdn-record.md` | `chipotle` → `asic/ihp-lpu-routed/pdn/README.md` | GPL-3.0 |
 | `reports/lpu-manifest.json` | `chipotle` → `asic/ihp-lpu-routed/manifest.json` | GPL-3.0 |
 
