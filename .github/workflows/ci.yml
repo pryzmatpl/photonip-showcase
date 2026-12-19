@@ -251,3 +251,49 @@ jobs:
               sys.exit(f"refused(grid_not_clean): the die's own metrics report {grid} grid violation(s)")
           print(f"the die's own metrics report {grid} power-grid violations")
           PY2
+
+      - name: The blueprint and the routed die are never the same file
+        # A floorplan and a routed die are different artefacts with
+        # different digests. Shipping a blueprint under a routed die's name
+        # is the most common way a die release lies, so the distinction is
+        # checked rather than trusted: the two files must differ, and the
+        # blueprint must be recognisably small.
+        run: |
+          set -euo pipefail
+          python3 - <<'PY2'
+          import hashlib, json, os, sys
+
+          def sha(path):
+              h = hashlib.sha256()
+              with open(path, "rb") as handle:
+                  for chunk in iter(lambda: handle.read(1 << 20), b""):
+                      h.update(chunk)
+              return h.hexdigest()
+
+          BLUEPRINTS = [
+              ("gds/xr64_blueprint.gds", "gds/xr64_blueprint.gds.manifest.json"),
+              ("gds/granit_blueprint.gds", "gds/granit_blueprint.gds.manifest.json"),
+          ]
+          ROUTED = [
+              ("gds/xr64_top_routed.gds.gz", "gds/xr64-routed-die.gds.gz.manifest.json"),
+              ("gds/granit_top_routed.gds.gz", "gds/granit-routed-die.gds.gz.manifest.json"),
+              ("gds/lpu_top_routed.gds.gz", "gds/lpu-routed-die.gds.gz.manifest.json"),
+          ]
+
+          routed_digests = set()
+          for asset, manifest_path in ROUTED:
+              with open(manifest_path) as handle:
+                  routed_digests.add(json.load(handle)["sourceSha256"])
+
+          for blueprint, manifest_path in BLUEPRINTS:
+              with open(manifest_path) as handle:
+                  record = json.load(handle)
+              digest = sha(blueprint)
+              if digest != record["assetSha256"]:
+                  sys.exit(f"refused(digest_mismatch): {blueprint}")
+              if digest in routed_digests:
+                  sys.exit(f"refused(not_a_blueprint): {blueprint} IS a routed die")
+              if os.path.getsize(blueprint) > 100_000:
+                  sys.exit(f"refused(too_big_for_a_floorplan): {blueprint}")
+              print(f"{blueprint}: {os.path.getsize(blueprint)} B, {digest[:16]} — a floorplan, not a routed die")
+          PY2

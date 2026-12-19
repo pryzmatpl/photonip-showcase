@@ -1,0 +1,7 @@
+{
+  "assetBytes": 9616,
+  "assetFile": "granit_blueprint.gds",
+  "assetSha256": "4e68ce0bafc59db6bdaa1b7db573ff87dbbd4569214e74654a2488e18141550d",
+  "note": "This is the BLUEPRINT GDSII \u2014 the floorplan: die outline, block footprints, pad ring, power grid and bus spines. It is NOT the routed die. The routed die is a separate file with its own identity record. The two are never conflated.",
+  "schemaVersion": "showcase.blueprint/v1"
+}
