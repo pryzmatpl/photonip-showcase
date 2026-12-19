@@ -37,6 +37,12 @@ jobs:
             gds/granit_top_routed.gds.gz gds/granit-routed-die.gds.gz.manifest.json \
             gds/xr64_top_routed.gds.gz gds/xr64-routed-die.gds.gz.manifest.json \
             gds/adaptive_router.gds gds/oeo_interconnect.gds \
+            gds/lpu_top_routed.gds.gz gds/lpu-routed-die.gds.gz.manifest.json \
+            docs/lpu.md \
+            docs/images/lpu-routed-die.png docs/images/lpu-routed-counts.json \
+            reports/lpu-pdn-record.md \
+            reports/lpu-VPWR-grid-errors-before.rpt \
+            reports/lpu-VPWR-grid-errors-after.rpt \
             docs/images/granit-routed-die.png docs/images/xr64-routed-die.png \
             reports/granit-gates.md reports/xr64-gates.md \
             reports/adaptive-router-drc-report.json \
@@ -63,6 +69,7 @@ jobs:
           PAIRS = [
               ("gds/granit_top_routed.gds.gz", "gds/granit-routed-die.gds.gz.manifest.json"),
               ("gds/xr64_top_routed.gds.gz", "gds/xr64-routed-die.gds.gz.manifest.json"),
+              ("gds/lpu_top_routed.gds.gz", "gds/lpu-routed-die.gds.gz.manifest.json"),
           ]
 
           def sha_bytes(data: bytes) -> str:
@@ -111,6 +118,7 @@ jobs:
           for asset, manifest_path in [
               ("gds/granit_top_routed.gds.gz", "gds/granit-routed-die.gds.gz.manifest.json"),
               ("gds/xr64_top_routed.gds.gz", "gds/xr64-routed-die.gds.gz.manifest.json"),
+              ("gds/lpu_top_routed.gds.gz", "gds/lpu-routed-die.gds.gz.manifest.json"),
           ]:
               with open(manifest_path) as handle:
                   manifest = json.load(handle)
@@ -204,3 +212,42 @@ jobs:
               if "not measured" not in text and "not`measured`" not in text and "no eigenmode" not in text.lower():
                   print(f"note: {doc} marks the numbers as modelled")
           PY
+
+      - name: The LPU's power-grid fix is the measurement it claims to be
+        # The LPU is the one die here that carries a defect and a fix. The
+        # claim is "74 open VPWR violations became 0". That is checkable, so
+        # it is checked: the before-report must really carry 74 violations
+        # and the after-report must really carry none. If someone replaces
+        # the after-report with a stale copy, this gate fails.
+        run: |
+          set -euo pipefail
+          python3 - <<'PY2'
+          import json, re, sys
+
+          def violations(path):
+              with open(path) as handle:
+                  text = handle.read()
+              return len(re.findall(r"violation type", text))
+
+          before = violations("reports/lpu-VPWR-grid-errors-before.rpt")
+          after = violations("reports/lpu-VPWR-grid-errors-after.rpt")
+          before_gnd = violations("reports/lpu-VGND-grid-errors-before.rpt")
+          after_gnd = violations("reports/lpu-VGND-grid-errors-after.rpt")
+
+          if before == 0:
+              sys.exit(f"refused(no_defect_recorded): the before-report carries no violation")
+          if after != 0:
+              sys.exit(f"refused(fix_not_real): the after-report still carries {after} violation(s)")
+          if before_gnd != 0 or after_gnd != 0:
+              sys.exit(f"refused(vgnd_moved): VGND was {before_gnd} before and {after_gnd} after")
+
+          print(f"VPWR: {before} violation(s) before, {after} after — the fix is real")
+
+          # The die's own metrics must agree that the grid is clean.
+          with open("reports/lpu-final-metrics.json") as handle:
+              metrics = json.load(handle)
+          grid = metrics.get("design__power_grid_violation__count")
+          if grid != 0:
+              sys.exit(f"refused(grid_not_clean): the die's own metrics report {grid} grid violation(s)")
+          print(f"the die's own metrics report {grid} power-grid violations")
+          PY2

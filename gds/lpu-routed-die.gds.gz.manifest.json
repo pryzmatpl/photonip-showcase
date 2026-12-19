@@ -1,0 +1,10 @@
+{
+  "assetBytes": 459366,
+  "assetFile": "lpu_top_routed.gds.gz",
+  "assetSha256": "b90f8b58da652e729edbc290e711cb44bd55c8cf579d64c4ea8fef9fca51a017",
+  "note": "This is the FIXED die: the power grid was connected. The first routed LPU GDS carried 74 open VPWR violations; this one does not. See reports/lpu-pdn-record.md and reports/lpu-VPWR-grid-errors-before.rpt vs reports/lpu-VPWR-grid-errors-after.rpt.",
+  "schemaVersion": "showcase.routed-asset/v1",
+  "sourceBytes": 3233752,
+  "sourceFile": "pryzm_lpu_top_ihp.pdnfixed.gds",
+  "sourceSha256": "69e3b4b1462477cad08bf83f30960b9c82d277bc480acbf2d060d73b83a2d11d"
+}

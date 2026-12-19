@@ -17,6 +17,7 @@ PRIZM · <https://pryzm.at> · Apache-2.0
 |---|---|---|---|
 | [`granit-lmx-32`](docs/granit-lmx-32.md) | digital SoC | RV32IMC · 200 MHz · 16×16 INT8 NPU · 256 KiB SRAM | **placed and routed**, GDS streamed; sign-off gates FAIL |
 | [`xr64-64`](docs/xr64-64.md) | digital SoC | RV64IM · 64×64 INT8 NPU · 256 KiB SRAM | **placed and routed**, GDS streamed; sign-off gates FAIL |
+| [`lpu`](docs/lpu.md) | digital SoC | PRYZM LPU — weight-stationary INT8 systolic GEMM | **placed and routed**; the power grid was broken, was diagnosed, and was fixed — 74 VPWR violations → 0 |
 | [`adaptive-router`](docs/adaptive-router.md) | photonic block | 1×4 MZI router with a phase-select trimming network | DRC-clean, tape-out candidate |
 | [`oeo-interconnect`](docs/oeo-interconnect.md) | photonic block | electro-optic Mach–Zehnder interconnect | DRC-clean, tape-out candidate |
 
@@ -27,7 +28,7 @@ RTL, flow, CI and release assets:
   subsystem, with the routed die as a release asset and a CI that refuses to
   publish a picture that names a die the release does not ship.
 - **chipotle** → <https://github.com/pryzmatpl/chipotle> — the open INT8
-  inference chip, whose ASIC lane is a placed-and-routed IHP SG13G2 die.
+  inference chip, whose ASIC lane is the LPU die above.
 
 This repository is the **cross-section**: the die photographs, the geometry
 sidecars that bind a picture to a byte stream, the gate ledgers that say what
@@ -37,12 +38,12 @@ is still broken, and the two photonic blocks that have no separate home.
 
 ## The honest part, first
 
-**Two of these four designs have not passed sign-off, and this repository says
-so in its first screen rather than its last.** The routed digital dies have
-**24** and **26** open foundry-gate blockers respectively. They are published
-*because* they are real routed layouts with named, reproducible failures —
-that is more useful to the open-source community than another set of diagrams
-of a die that was never built.
+**None of the three digital designs has passed sign-off, and this repository
+says so in its first screen rather than its last.** The routed digital dies
+have **24**, **26** and a named power-grid defect that was found and fixed.
+They are published *because* they are real routed layouts with named,
+reproducible failures — that is more useful to the open-source community
+than another set of diagrams of a die that was never built.
 
 What is **not** claimed anywhere in this repository:
 
